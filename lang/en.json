@@ -1,0 +1,29 @@
+{
+  "TMEHUD": {
+    "showOnSelect": "Show the combat HUD when you select a token",
+    "showOnSelectHint": "Selecting a token you own brings up its HUD. Turn this off to open it with Argon's own button instead.",
+    "rank": "Rank {n}",
+    "dv": "DV",
+    "checks": "Checks",
+    "skills": "Skills",
+    "points": "Points",
+    "attack": "Attack",
+    "attacks": "Attacks",
+    "powers": "Powers",
+    "gear": "Use gear",
+    "actions": "Actions",
+    "orders": "Orders",
+    "hack": "Hack",
+    "drive": "Driver check",
+    "crash": "Crash",
+    "on": "{name} (on)",
+    "damage": "Damage",
+    "range": "Range",
+    "shots": "Shots",
+    "uses": "Uses left",
+    "bodyOf": "Attack of the body, {name}",
+    "rightReload": "Right-click to reload.",
+    "rightToggle": "Right-click to switch it on or off.",
+    "tooFar": "{name} has moved farther than a run of {run}m this turn."
+  }
+}
