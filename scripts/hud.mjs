@@ -1,4 +1,6 @@
 // The Mutant Epoch for Argon - Combat HUD. Everything it rolls goes through the system's API (game.tme).
+/* The system's torn-paper icons. */
+const scrap = name => `systems/mutant-epoch/assets/icons/p/${name}.svg`;
 const ID = "enhancedcombathud-mutant-epoch";
 const TYPES = ["character", "creature", "robot", "drone", "vehicle", "computer"];
 const MACHINES = ["robot", "drone", "vehicle", "computer"];
@@ -229,15 +231,15 @@ Hooks.on("argonInit", CoreHud => {
         new TmeItemButton({ item: null, isWeaponSet: true })
       ];
       if (attacks.length) buttons.push(new TmeTray({
-        id: "tme-attacks", label: "TMEHUD.attacks", icon: "icons/svg/sword.svg",
+        id: "tme-attacks", label: "TMEHUD.attacks", icon: scrap("sword"),
         buttons: () => attacks.map(entry => new TmeItemButton({ item: entry.item, entry }))
       }));
       if (powers.length) buttons.push(new TmeTray({
-        id: "tme-powers", label: "TMEHUD.powers", icon: "icons/svg/lightning.svg",
+        id: "tme-powers", label: "TMEHUD.powers", icon: scrap("bolt"),
         buttons: () => powers.map(entry => new TmeItemButton({ item: entry.item, entry, mode: "power" }))
       }));
       if (gear.length) buttons.push(new TmeTray({
-        id: "tme-gear", label: "TMEHUD.gear", icon: "icons/svg/item-bag.svg",
+        id: "tme-gear", label: "TMEHUD.gear", icon: scrap("bag"),
         buttons: () => gear.map(item => new TmeItemButton({ item, mode: "gear" }))
       }));
       return buttons;
@@ -255,23 +257,23 @@ Hooks.on("argonInit", CoreHud => {
       const s = game.tme.status(actor);
       const on = { actor };
       const buttons = [];
-      const add = (label, icon, run, hint) => buttons.push(new TmeAction({ label, icon: `icons/svg/${icon}.svg`, run, hint }));
+      const add = (label, icon, run, hint) => buttons.push(new TmeAction({ label, icon: scrap(icon), run, hint }));
       if (actor.type === "character") add(s.holding ? "TME.Melee.drop" : "TME.Melee.meatShield", "shield", () => game.tme.meatShield(on), "TME.Hint.meatShield");
-      if (s.dying) add("TME.Melee.minute", "blood", () => game.tme.bleed(on));
-      if (s.checksMorale) add("TME.Morale", "terror", () => game.tme.morale(on));
-      if (s.canHack) add("TMEHUD.hack", "frozen", () => game.tme.hack(on));
+      if (s.dying) add("TME.Melee.minute", "medkit", () => game.tme.bleed(on));
+      if (s.checksMorale) add("TME.Morale", "skull", () => game.tme.morale(on));
+      if (s.canHack) add("TMEHUD.hack", "computer", () => game.tme.hack(on));
       if (s.hasBody && actor.type === "character" && !actor.system.vat?.jar) add("TME.Para.Spot", "eye", () => game.tme.spot(on), "TME.Hint.spot");
-      if (s.struggles) add("TME.Para.Struggle", "paralysis", () => game.tme.struggle(on));
-      if (s.abandoned) add("TME.Para.HourPasses", "clockwork", () => game.tme.hourPasses(on));
+      if (s.struggles) add("TME.Para.Struggle", "fist", () => game.tme.struggle(on));
+      if (s.abandoned) add("TME.Para.HourPasses", "gear", () => game.tme.hourPasses(on));
       if (actor.type === "vehicle") {
-        add("TMEHUD.drive", "wing", () => game.tme.drive(on));
-        add("TMEHUD.crash", "explosion", () => game.tme.crash(on));
+        add("TMEHUD.drive", "vehicle", () => game.tme.drive(on));
+        add("TMEHUD.crash", "flame", () => game.tme.crash(on));
       }
-      if (actor.type === "computer" && actor.system.apps?.shock) add("TME.App.shock", "lightning", () => game.tme.shock(on));
+      if (actor.type === "computer" && actor.system.apps?.shock) add("TME.App.shock", "bolt", () => game.tme.shock(on));
       if (actor.type === "drone") buttons.push(new TmeTray({
-        id: "tme-orders", label: "TMEHUD.orders", icon: "icons/svg/sound.svg",
+        id: "tme-orders", label: "TMEHUD.orders", icon: scrap("talk"),
         buttons: () => COMMANDS.map(order => new TmeAction({
-          label: `TME.Command.${order}`, icon: actor.system.command === order ? "icons/svg/target.svg" : "icons/svg/circle.svg",
+          label: `TME.Command.${order}`, icon: scrap(actor.system.command === order ? "crosshair" : "person"),
           hint: `TME.CommandHint.${order}`, run: () => game.tme.command(order, on)
         }))
       }));
